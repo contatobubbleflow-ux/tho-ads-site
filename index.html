@@ -73,6 +73,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 .pillar b{display:block;font-size:.98rem;font-weight:700;text-transform:lowercase}
 .pillar span{font-size:.78rem;color:var(--muted);text-transform:lowercase}
 
+
+/* MARCAS */
+.brands{padding:40px 0 46px}
+.brands .label{justify-content:center;margin-bottom:26px;color:var(--muted)}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;align-items:center;gap:64px;list-style:none;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track li{flex:none;display:flex;align-items:center;justify-content:center;height:64px}
+.track img{height:58px;width:auto;max-width:170px;object-fit:contain;opacity:.82;transition:opacity .25s,transform .25s}
+.track img:hover{opacity:1;transform:scale(1.06)}
+@keyframes marquee{to{transform:translateX(calc(-50% - 32px))}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding:0 20px}.track li[aria-hidden]{display:none}}
+@media (max-width:520px){.track{gap:40px}.track img{height:44px;max-width:130px}@keyframes marquee{to{transform:translateX(calc(-50% - 20px))}}}
+
 /* OPORTUNIDADE */
 .opp{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center}
 .opp h2{font-size:clamp(2.4rem,4.6vw,3.9rem)}
@@ -299,6 +313,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
       <div class="pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>automação</b><span>processos que escalam</span></div>
     </div>
   </div>
+</section>
+
+<!-- ===== MARCAS ===== -->
+<section class="brands" aria-label="Marcas que já confiaram na THO.ads">
+  <div class="wrap"><div class="label">Marcas que já confiaram na THO.ads</div></div>
+  <div class="marquee"><ul class="track"><li><img src="img/clientes/tasca-pasta.webp?v=1" alt="Tasca Pasta" loading="lazy"></li><li><img src="img/clientes/iracema-solar.webp?v=1" alt="Iracema Solar" loading="lazy"></li><li><img src="img/clientes/mestre-da-obra.webp?v=1" alt="Mestre da Obra Locação de Equipamentos" loading="lazy"></li><li><img src="img/clientes/cliente-odonto.webp?v=1" alt="Logo de cliente da área odontológica" loading="lazy"></li><li><img src="img/clientes/rede-master-farma.webp?v=1" alt="Rede Master Farma" loading="lazy"></li><li><img src="img/clientes/cliente-raio.webp?v=1" alt="Logo de cliente" loading="lazy"></li><li><img src="img/clientes/colegio-interativa.webp?v=1" alt="Colégio Interativa" loading="lazy"></li><li><img src="img/clientes/cliente-olho.webp?v=1" alt="Logo de cliente" loading="lazy"></li><li><img src="img/clientes/cliente-s.webp?v=1" alt="Logo de cliente" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/tasca-pasta.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/iracema-solar.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/mestre-da-obra.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/cliente-odonto.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/rede-master-farma.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/cliente-raio.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/colegio-interativa.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/cliente-olho.webp?v=1" alt="" loading="lazy"></li><li aria-hidden="true"><img src="img/clientes/cliente-s.webp?v=1" alt="" loading="lazy"></li></ul></div>
 </section>
 
 <!-- ===== OPORTUNIDADE ===== -->
