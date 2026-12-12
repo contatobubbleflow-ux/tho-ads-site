@@ -16,9 +16,9 @@ Substitua os arquivos em `img/` usando **o mesmo nome**:
 
 | arquivo | onde aparece | tamanho sugerido |
 |---|---|---|
-| hero.jpg | primeira dobra | 1384×1136 |
-| social-media.jpg, trafego-pago.jpg, reels-video.jpg, landing-page.jpg, crm.jpg, automacao-ia.jpg | cards de serviço | 1200×800 (3:2) |
-| case-solar.jpg | case | 1200×900 |
+| hero.webp | primeira dobra | 1254×1254 |
+| social-media.webp, trafego-pago.webp, reels-video.webp, landing-page.webp, crm.webp, automacao-ia.webp | cards de serviço | 1080×720 (3:2) |
+| case-solar.webp | case | 1200×900 |
 | equipe.jpg | sobre | 1500×600 |
 
 ## Prompts para gerar as fotos no ChatGPT

@@ -58,7 +58,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 .hero-visual{position:relative;height:100%;min-height:560px}
 .hero-ring{position:absolute;right:58%;top:6%;width:300px;height:300px;border-radius:50%;border:70px solid var(--cream);opacity:.9}
 .hero-ring::after{content:"";position:absolute;inset:0;margin:auto;width:90px;height:90px;border-radius:50%;background:var(--gold)}
-.hero-photo{position:absolute;inset:0 -28px 0 4%;
+.hero-photo{position:absolute;top:0;bottom:0;left:4%;right:calc(-1 * (max(0px, (100vw - 1200px) / 2) + 28px));
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 100%),linear-gradient(to bottom,#000 78%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect;
   mask-image:linear-gradient(to right,transparent 0,#000 18%),linear-gradient(to bottom,#000 78%,transparent)}
@@ -95,8 +95,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .scard{position:relative;border:1px solid #3a3734;border-radius:var(--radius);overflow:hidden;background:#121212;transition:transform .3s,border-color .3s}
 .scard:hover{transform:translateY(-4px);border-color:var(--gold)}
-.scard img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) sepia(.4) brightness(.8);transition:transform .5s,filter .5s}
-.scard:hover img{transform:scale(1.05);filter:grayscale(.4) sepia(.3) brightness(.9)}
+.scard img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:brightness(.88);transition:transform .5s,filter .5s}
+.scard:hover img{transform:scale(1.05);filter:brightness(1)}
 .scard .txt{padding:16px 18px 20px}
 .scard h3{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:6px}
 .scard p{font-size:.85rem;color:var(--muted);line-height:1.35;text-transform:lowercase}
@@ -106,7 +106,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 .case h2{font-size:clamp(2.2rem,3.9vw,3.3rem);margin-bottom:14px}
 .case p{color:var(--muted);text-transform:lowercase}
 .case-card{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #3a3734;border-radius:20px;overflow:hidden;background:#121212}
-.case-card img{width:100%;height:100%;min-height:240px;object-fit:cover;filter:grayscale(1) sepia(.45) brightness(.8)}
+.case-card img{width:100%;height:100%;min-height:240px;object-fit:cover;filter:brightness(.9)}
 .case-card .num{padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
 .case-card .num small{font-size:1.4rem;font-weight:500}
 .case-card .num strong{font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:800;color:var(--gold);letter-spacing:-.03em;line-height:1.1;margin:8px 0}
@@ -275,13 +275,13 @@ footer{border-top:1px solid var(--line);padding:30px 0}
       </div>
       <div class="hero-visual has-photo" id="heroVisual">
         <div class="hero-ring" aria-hidden="true"></div>
-        <!-- FOTO DA PRIMEIRA DOBRA: para trocar, substitua img/hero.jpg (mesmo nome). -->
+        <!-- FOTO DA PRIMEIRA DOBRA: para trocar, substitua img/hero.webp (mesmo nome). -->
         <div class="hero-photo" id="heroPhoto">
-          <img src="img/hero.jpg" alt="Especialista da THO.ads trabalhando no notebook" onerror="this.parentNode.style.display='none';document.getElementById('heroVisual').classList.remove('has-photo');document.getElementById('heroPh').style.display='flex'">
+          <img src="img/hero.webp" alt="Especialista da THO.ads trabalhando no notebook" onerror="this.parentNode.style.display='none';document.getElementById('heroVisual').classList.remove('has-photo');document.getElementById('heroPh').style.display='flex'">
         </div>
         <div class="hero-ph" id="heroPh" style="display:none">
           <strong>sua foto aqui</strong>
-          suba o arquivo <code>img/hero.jpg</code><br>(vertical, ~1000×1100px)
+          suba o arquivo <code>img/hero.webp</code><br>(vertical, ~1000×1100px)
         </div>
       </div>
     </div>
@@ -336,12 +336,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
       <h2>estratégia, execução e resultado no mesmo <span class="gold">lugar.</span></h2>
     </div>
     <div class="sgrid rv">
-      <article class="scard"><img src="img/social-media.jpg" alt="Celular com feed do Instagram" loading="lazy"><div class="txt"><h3>social media</h3><p>planejamento e conteúdo para a sua marca.</p></div></article>
-      <article class="scard"><img src="img/trafego-pago.jpg" alt="Notebook com gráfico de resultados de anúncios" loading="lazy"><div class="txt"><h3>tráfego pago</h3><p>anúncios no Google e Meta para gerar oportunidades.</p></div></article>
-      <article class="scard"><img src="img/reels-video.jpg" alt="Câmera gravando conteúdo" loading="lazy"><div class="txt"><h3>reels e vídeo</h3><p>produção de conteúdo real para atrair e engajar.</p></div></article>
-      <article class="scard"><img src="img/landing-page.jpg" alt="Notebook exibindo uma landing page" loading="lazy"><div class="txt"><h3>landing page</h3><p>páginas estratégicas focadas em conversão.</p></div></article>
-      <article class="scard"><img src="img/crm.jpg" alt="Tela de CRM com funil de vendas" loading="lazy"><div class="txt"><h3>crm</h3><p>organização do processo de vendas e atendimento.</p></div></article>
-      <article class="scard"><img src="img/automacao-ia.jpg" alt="Caderno com checklist de processos" loading="lazy"><div class="txt"><h3>automação / ia</h3><p>integrações e automações para ganhar tempo e escalar.</p></div></article>
+      <article class="scard"><img src="img/social-media.webp" alt="Celular com feed do Instagram" loading="lazy"><div class="txt"><h3>social media</h3><p>planejamento e conteúdo para a sua marca.</p></div></article>
+      <article class="scard"><img src="img/trafego-pago.webp" alt="Notebook com gráfico de resultados de anúncios" loading="lazy"><div class="txt"><h3>tráfego pago</h3><p>anúncios no Google e Meta para gerar oportunidades.</p></div></article>
+      <article class="scard"><img src="img/reels-video.webp" alt="Câmera gravando conteúdo" loading="lazy"><div class="txt"><h3>reels e vídeo</h3><p>produção de conteúdo real para atrair e engajar.</p></div></article>
+      <article class="scard"><img src="img/landing-page.webp" alt="Notebook exibindo uma landing page" loading="lazy"><div class="txt"><h3>landing page</h3><p>páginas estratégicas focadas em conversão.</p></div></article>
+      <article class="scard"><img src="img/crm.webp" alt="Tela de CRM com funil de vendas" loading="lazy"><div class="txt"><h3>crm</h3><p>organização do processo de vendas e atendimento.</p></div></article>
+      <article class="scard"><img src="img/automacao-ia.webp" alt="Caderno com checklist de processos" loading="lazy"><div class="txt"><h3>automação / ia</h3><p>integrações e automações para ganhar tempo e escalar.</p></div></article>
     </div>
   </div>
 </section>
@@ -355,7 +355,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
       <p>estratégia, gestão e execução que geraram mais oportunidades e faturamento.</p>
     </div>
     <div class="case-card">
-      <img src="img/case-solar.jpg" alt="Placas de energia solar" loading="lazy">
+      <img src="img/case-solar.webp" alt="Placas de energia solar" loading="lazy">
       <div class="num">
         <small>Iracema Solar</small>
         <strong data-count="1.1">+R$ 1,1 mi</strong>
