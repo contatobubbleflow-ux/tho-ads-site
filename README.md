@@ -16,7 +16,6 @@ Substitua os arquivos em `img/` usando **o mesmo nome**:
 
 | arquivo | onde aparece | tamanho sugerido |
 |---|---|---|
-| hero.webp | primeira dobra | 1254×1254 |
 | social-media.webp, trafego-pago.webp, reels-video.webp, landing-page.webp, crm.webp, automacao-ia.webp | cards de serviço | 1080×720 (3:2) |
 | case-solar.webp | case | 1200×900 |
 

@@ -56,16 +56,28 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin-bottom:22px}
 .hero p.sub{font-size:1.15rem;color:var(--cream);opacity:.88;max-width:440px;margin-bottom:30px;text-transform:lowercase}
 .hero-visual{position:relative;height:100%;min-height:560px}
-.hero-ring{position:absolute;right:58%;top:6%;width:300px;height:300px;border-radius:50%;border:70px solid var(--cream);opacity:.9}
-.hero-ring::after{content:"";position:absolute;inset:0;margin:auto;width:90px;height:90px;border-radius:50%;background:var(--gold)}
-.hero-photo{position:absolute;top:0;bottom:0;left:4%;right:calc(-1 * (max(0px, (100vw - 1200px) / 2) + 28px));
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 100%),linear-gradient(to bottom,#000 78%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
-  mask-image:linear-gradient(to right,transparent 0,#000 18%),linear-gradient(to bottom,#000 78%,transparent)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:right center}
-.has-photo .hero-ring{display:none}
-.hero-ph{position:absolute;inset:8% 0 8% 22%;border:2px dashed #3a3632;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6f6860;font-size:.9rem;text-align:center;background:repeating-linear-gradient(135deg,#141312 0 18px,#171614 18px 36px)}
-.hero-ph strong{color:var(--muted);font-size:1rem}
+.hv-alvo{position:absolute;right:-6%;top:50%;width:min(470px,40vw);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:var(--cream);animation:hvIn 1s ease both}
+.hv-alvo::before{content:"";position:absolute;inset:16%;border-radius:50%;background:#111}
+.hv-alvo span{position:absolute;inset:34%;border-radius:50%;background:var(--gold);animation:pulse 3.2s ease-in-out infinite}
+.hv-alvo span::after{content:"";position:absolute;inset:-18%;border-radius:50%;border:2px solid rgba(227,166,48,.5);animation:ring 3.2s ease-out infinite}
+.hv-card{position:absolute;background:rgba(20,19,18,.92);border:1px solid #3a3734;border-radius:16px;padding:16px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:float 6s ease-in-out infinite}
+.hv-card small{display:block;color:var(--muted);font-size:.78rem;text-transform:lowercase}
+.hv-card strong{display:block;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.hv-1{left:2%;top:14%;width:230px}
+.hv-1 strong{font-size:2.5rem;color:var(--gold);margin:4px 0 8px}
+.hv-1 svg{width:100%;height:auto;display:block}
+.hv-1 em{display:block;font-style:normal;font-size:.74rem;color:var(--muted);margin-top:6px}
+.hv-2{right:2%;bottom:12%;width:200px;animation-delay:-2s}
+.hv-2 strong{font-size:2.4rem;color:var(--cream)}
+.hv-3{left:12%;bottom:18%;display:flex;gap:12px;align-items:center;animation-delay:-4s}
+.hv-3 i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18);flex:none}
+.hv-3 b{display:block;font-size:.92rem}
+.hv-3 small{text-transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes hvIn{from{opacity:0;transform:translateY(-50%) scale(.9)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.hv-card,.hv-alvo,.hv-alvo span,.hv-alvo span::after{animation:none!important}}
 .pillars{display:grid;grid-template-columns:repeat(6,1fr);padding:30px 0 40px;position:relative;z-index:2}
 .pillar{text-align:center;padding:4px 10px;border-left:1px solid var(--line)}
 .pillar:first-child{border-left:0}
@@ -235,11 +247,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
   .nav.open ul a{display:block;padding:12px 0;font-size:1.05rem}
   .hero-grid{grid-template-columns:1fr;min-height:0}
   .hero-text{padding-top:36px;position:relative;z-index:2}
-  .hero-visual{min-height:380px;order:-1;margin:0 -28px}
-  .hero-photo{inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
-  .hero-ph{inset:6% 8%}
-  .hero-ring{right:auto;left:-60px;top:20px;width:200px;height:200px;border-width:46px}
-  .hero-ring::after{width:60px;height:60px}
+  .hero-visual{min-height:360px;order:-1;margin-top:20px}
+  .hv-alvo{width:300px;right:-40px}
+  .hero-visual{min-height:400px}
+  .hv-1{left:0;top:2%;width:200px}.hv-1 strong{font-size:2rem}
+  .hv-2{right:0;bottom:0;width:165px}.hv-2 strong{font-size:2rem}
+  .hv-3{display:none}
   .opp{grid-template-columns:1fr;gap:20px}.opp .vline{display:none}
   .pcards{grid-template-columns:repeat(2,1fr)}
   .sgrid{grid-template-columns:repeat(2,1fr)}
@@ -260,7 +273,6 @@ footer{border-top:1px solid var(--line);padding:30px 0}
   .pcards,.sgrid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}.step{border-left:0;padding:0}
   .row2{grid-template-columns:1fr}
-  .hero-visual{margin:0 -20px}
 }
 </style>
 </head>
@@ -291,15 +303,21 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         <p class="sub">estratégia, conteúdo, tráfego e tecnologia para atrair clientes e vender mais.</p>
         <a href="#contato" class="btn">fale com a gente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="hero-visual has-photo" id="heroVisual">
-        <div class="hero-ring" aria-hidden="true"></div>
-        <!-- FOTO DA PRIMEIRA DOBRA: para trocar, substitua img/hero.webp (mesmo nome). -->
-        <div class="hero-photo" id="heroPhoto">
-          <img src="img/hero.webp?v=1797041274" alt="Especialista da THO.ads trabalhando no notebook" onerror="this.parentNode.style.display='none';document.getElementById('heroVisual').classList.remove('has-photo');document.getElementById('heroPh').style.display='flex'">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-alvo"><span></span></div>
+        <div class="hv-card hv-1">
+          <small>faturamento gerado · 2026</small>
+          <strong>+R$ 2 mi</strong>
+          <svg viewBox="0 0 120 34" fill="none"><path d="M2 30 L20 26 L36 27 L52 19 L68 21 L84 11 L100 13 L118 3" stroke="#e3a630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 30 L20 26 L36 27 L52 19 L68 21 L84 11 L100 13 L118 3 L118 34 L2 34Z" fill="url(#g)" opacity=".25"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3a630"/><stop offset="1" stop-color="#e3a630" stop-opacity="0"/></linearGradient></defs></svg>
+          <em>case Iracema Solar</em>
         </div>
-        <div class="hero-ph" id="heroPh" style="display:none">
-          <strong>sua foto aqui</strong>
-          suba o arquivo <code>img/hero.webp</code><br>(vertical, ~1000×1100px)
+        <div class="hv-card hv-2">
+          <strong>40x</strong>
+          <small>retorno sobre o investimento em anúncios</small>
+        </div>
+        <div class="hv-card hv-3">
+          <i></i>
+          <div><b>novo lead no CRM</b><small>via Google Ads · agora</small></div>
         </div>
       </div>
     </div>
