@@ -123,10 +123,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.82);backdrop-f
 
 /* SOBRE */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about-img{position:relative;border-radius:20px;overflow:visible}
-.about-img img{border-radius:20px;width:100%;aspect-ratio:2.5/1;object-fit:cover;filter:grayscale(1) sepia(.4) brightness(.8)}
-.about-img .ring{position:absolute;left:-30px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:44px solid var(--cream);clip-path:inset(0 0 50% 0)}
-.about-img .ring::after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--gold)}
+.about-panel{position:relative;border:1px solid #3a3734;border-radius:20px;background:radial-gradient(120% 120% at 0% 100%,#1c1a17 0%,#121212 60%);padding:36px;display:grid;grid-template-columns:190px 1fr;gap:32px;align-items:center;overflow:hidden}
+.about-alvo{position:relative;width:190px;height:190px;border-radius:50%;background:var(--cream)}
+.about-alvo::before{content:"";position:absolute;inset:34px;border-radius:50%;background:#111}
+.about-alvo::after{content:"";position:absolute;inset:66px;border-radius:50%;background:var(--gold)}
+.about-facts{list-style:none;display:grid;gap:18px}
+.about-facts li{border-left:3px solid var(--gold);padding-left:16px}
+.about-facts b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;text-transform:lowercase}
+.about-facts span{color:var(--muted);font-size:.92rem;text-transform:lowercase}
 .about h2{font-size:clamp(2.2rem,3.9vw,3.3rem);margin-bottom:16px}
 .about p{color:var(--muted);font-size:1.05rem;text-transform:lowercase}
 
@@ -228,8 +232,8 @@ footer{border-top:1px solid var(--line);padding:30px 0}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:34px}
   .step:nth-child(3){border-left:0;padding-left:0}
   .about,.faq,.cta-grid{grid-template-columns:1fr}
-  .about-img .ring{width:120px;height:120px;border-width:30px;bottom:-40px;left:-14px}
-  .about-img .ring::after{width:36px;height:36px}
+  .about-panel{grid-template-columns:96px 1fr;padding:24px 20px;gap:20px}
+  .about-alvo{width:96px;height:96px}.about-alvo::before{inset:17px}.about-alvo::after{inset:33px}
   .sec{padding:64px 0}
   .foot{flex-direction:column;text-align:center}
   .foot ul{flex-wrap:wrap;justify-content:center;gap:18px}
@@ -366,9 +370,13 @@ footer{border-top:1px solid var(--line);padding:30px 0}
 <!-- ===== SOBRE ===== -->
 <section class="sec" id="sobre">
   <div class="wrap about rv">
-    <div class="about-img">
-      <img src="img/equipe.jpg" alt="Equipe da THO.ads em reunião" loading="lazy">
-      <div class="ring" aria-hidden="true"></div>
+    <div class="about-panel">
+      <div class="about-alvo" aria-hidden="true"></div>
+      <ul class="about-facts">
+        <li><b>Londrina · PR</b><span>nossa base</span></li>
+        <li><b>interior e região</b><span>atendemos negócios de todo o interior</span></li>
+        <li><b>do plano ao resultado</b><span>estratégia, conteúdo, tráfego, sites, CRM e IA</span></li>
+      </ul>
     </div>
     <div>
       <div class="label">Sobre a THO.ads</div>

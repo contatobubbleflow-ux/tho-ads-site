@@ -19,7 +19,6 @@ Substitua os arquivos em `img/` usando **o mesmo nome**:
 | hero.webp | primeira dobra | 1254×1254 |
 | social-media.webp, trafego-pago.webp, reels-video.webp, landing-page.webp, crm.webp, automacao-ia.webp | cards de serviço | 1080×720 (3:2) |
 | case-solar.webp | case | 1200×900 |
-| equipe.jpg | sobre | 1500×600 |
 
 ## Prompts para gerar as fotos no ChatGPT
 Estilo-base (cole no fim de cada prompt):
@@ -32,4 +31,3 @@ Estilo-base (cole no fim de cada prompt):
 5. **crm.jpg**: monitor com um sistema CRM em modo escuro, lista de contatos e colunas de funil de vendas
 6. **automacao-ia.jpg**: mão escrevendo um checklist num caderno espiral, itens marcados com check
 7. **case-solar.jpg**: placas de energia solar num telhado, vista diagonal próxima, céu ao fundo (proporção 4:3)
-8. **equipe.jpg**: equipe jovem de 4 pessoas em reunião ao redor de um notebook num escritório moderno, uma delas de costas com camiseta preta (proporção 5:2)
